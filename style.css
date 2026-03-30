@@ -1,0 +1,421 @@
+/* Reset global de margens, padding e box-sizing */
+* {
+    margin: 0;
+    /* Remove margens padrão de todos os elementos */
+    padding: 0;
+    /* Remove padding padrão de todos os elementos */
+    box-sizing: border-box;
+    /* Faz com que width e height incluam padding e border */
+}
+
+/* Estilos para o corpo da página */
+body {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    /* Fundo com gradiente escuro */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Família de fontes para o texto */
+    color: #ffffff;
+    /* Cor do texto branca */
+    min-height: 100vh;
+    /* Altura mínima de 100% da viewport */
+    display: flex;
+    /* Usa flexbox para layout */
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    overflow-x: hidden;
+    /* Esconde overflow horizontal */
+}
+
+/* Estilos para o elemento main */
+main {
+    width: 100%;
+    /* Largura total */
+    padding: 40px 20px;
+    /* Padding interno */
+}
+
+/* Estilos para o cabeçalho */
+header {
+    text-align: center;
+    /* Alinha o texto ao centro */
+    margin-bottom: 60px;
+    /* Margem inferior */
+    animation: fadeInDown 0.8s ease-out;
+    /* Animação de entrada */
+}
+
+/* Estilos para o título h1 no cabeçalho */
+header h1 {
+    font-size: 3.5rem;
+    /* Tamanho da fonte */
+    font-weight: 700;
+    /* Peso da fonte (negrito) */
+    text-transform: capitalize;
+    /* Capitaliza a primeira letra de cada palavra */
+    letter-spacing: 2px;
+    /* Espaçamento entre letras */
+    background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+    /* Fundo gradiente para o texto */
+    -webkit-background-clip: text;
+    /* Clipa o fundo ao texto (webkit) */
+    -webkit-text-fill-color: transparent;
+    /* Preenche o texto com transparência (webkit) */
+    background-clip: text;
+    /* Clipa o fundo ao texto */
+    text-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+    /* Sombra no texto */
+    margin-bottom: 10px;
+    /* Margem inferior */
+}
+
+/* Pseudo-elemento after para o título h1, criando uma linha decorativa */
+header h1::after {
+    content: '';
+    /* Conteúdo vazio para criar o elemento */
+    display: block;
+    /* Exibe como bloco */
+    width: 150px;
+    /* Largura da linha */
+    height: 4px;
+    /* Altura da linha */
+    background: linear-gradient(90deg, transparent, #e50914, transparent);
+    /* Fundo gradiente para a linha */
+    margin: 20px auto 0;
+    /* Margem superior e centralizada */
+    border-radius: 2px;
+    /* Bordas arredondadas */
+}
+
+/* Container para os perfis, usando grid layout */
+.container {
+    display: grid;
+    /* Usa grid para layout */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Colunas automáticas com mínimo 200px */
+    gap: 40px;
+    /* Espaço entre itens */
+    max-width: 1000px;
+    /* Largura máxima */
+    margin: 0 auto;
+    /* Centraliza horizontalmente */
+    padding: 40px 20px;
+    /* Padding interno */
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    /* Animação de entrada */
+    list-style: none;
+    /* Remove marcadores de lista */
+}
+
+/* Remove marcadores de lista para itens */
+.container li {
+    list-style: none;
+    /* Remove marcadores */
+    margin: 0;
+    /* Remove margem */
+    padding: 0;
+    /* Remove padding */
+}
+.profile {
+    cursor: pointer;
+    /* Cursor de ponteiro ao passar o mouse */
+    list-style: none;
+    /* Remove marcador de lista */
+}
+
+/* Estilos para a figura do perfil */
+.profile figure {
+    position: relative;
+    /* Posicionamento relativo para pseudo-elementos */
+    margin: 0;
+    /* Remove margem */
+    padding: 0;
+    /* Remove padding */
+}
+
+/* Estilos para a imagem do perfil */
+.profile img {
+    width: 100%;
+    /* Largura total do container */
+    height: 250px;
+    /* Altura fixa */
+    object-fit: cover;
+    /* Cobre a área sem distorcer */
+    border-radius: 10px;
+    /* Bordas arredondadas */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Transição suave */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    /* Sombra */
+    border: 3px solid transparent;
+    /* Borda transparente */
+    display: block;
+    /* Exibe como bloco */
+}
+
+/* Estilos para a imagem ao passar o mouse */
+.profile:hover img {
+    transform: scale(1.08) rotateZ(0deg);
+    /* Escala e rotação */
+    border-color: #e50914;
+    /* Cor da borda */
+    box-shadow:
+        0 8px 25px rgb(209, 200, 200),
+        /* Sombra externa */
+        0 0 30px rgb(255, 255, 255),
+        /* Sombra branca */
+        inset 0 0 20px rgba(229, 9, 20, 0.1);
+    /* Sombra interna */
+    filter: brightness(1.1);
+    /* Aumenta brilho */
+}
+
+/* Pseudo-elemento before para overlay na figura */
+.profile figure::before {
+    content: '';
+    /* Conteúdo vazio */
+    position: absolute;
+    /* Posicionamento absoluto */
+    top: 0;
+    /* Topo */
+    left: 0;
+    /* Esquerda */
+    right: 0;
+    /* Direita */
+    bottom: 0;
+    /* Fundo */
+    background: rgba(229, 9, 20, 0.2);
+    /* Fundo semi-transparente */
+    border-radius: 10px;
+    /* Bordas arredondadas */
+    opacity: 0;
+    /* Opacidade inicial */
+    transition: all 0.4s ease;
+    /* Transição */
+    z-index: 1;
+    /* Camada */
+    pointer-events: none;
+    /* Não interage com mouse */
+}
+
+/* Mostrar overlay ao passar o mouse */
+.profile:hover figure::before {
+    opacity: 1;
+    /* Torna visível */
+}
+
+/* Pseudo-elemento after para ícone de play */
+.profile figure::after {
+    content: '▶';
+    /* Ícone de play */
+    position: absolute;
+    /* Posicionamento absoluto */
+    top: 50%;
+    /* Centro vertical */
+    left: 50%;
+    /* Centro horizontal */
+    transform: translate(-50%, -50%) scale(0);
+    /* Centraliza e escala inicial */
+    font-size: 4rem;
+    /* Tamanho da fonte */
+    color: #ffffff;
+    /* Cor branca */
+    z-index: 2;
+    /* Camada superior */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Transição */
+    text-shadow: 0 0 20px rgba(241, 237, 237, 0.6);
+    /* Sombra no texto */
+    pointer-events: none;
+    /* Não interage */
+}
+
+/* Mostrar ícone de play ao passar o mouse */
+.profile:hover figure::after {
+    transform: translate(-50%, -50%) scale(1);
+    /* Centraliza e escala para 1 */
+}
+
+/* Estilos para a legenda da figura */
+figcaption {
+    text-align: center;
+    /* Alinha ao centro */
+    margin-top: 20px;
+    /* Margem superior */
+    font-size: 1.1rem;
+    /* Tamanho da fonte */
+    font-weight: 500;
+    /* Peso da fonte */
+    letter-spacing: 1px;
+    /* Espaçamento entre letras */
+    color: #e0e0e0;
+    /* Cor do texto */
+    text-transform: capitalize;
+    /* Capitaliza */
+    transition: all 0.3s ease;
+    /* Transição */
+    opacity: 0.8;
+    /* Opacidade */
+}
+
+/* Estilos para a legenda ao passar o mouse no perfil */
+.profile:hover figcaption {
+    color: #e50914;
+    /* Cor vermelha */
+    opacity: 1;
+    /* Opacidade total */
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+    /* Sombra no texto */
+}
+
+/* Animações */
+
+/* Animação de fade in vindo de cima */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        /* Invisível */
+        transform: translateY(-30px);
+        /* Deslocado para cima */
+    }
+
+    to {
+        opacity: 1;
+        /* Visível */
+        transform: translateY(0);
+        /* Posição normal */
+    }
+}
+
+/* Animação de fade in vindo de baixo */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        /* Invisível */
+        transform: translateY(30px);
+        /* Deslocado para baixo */
+    }
+
+    to {
+        opacity: 1;
+        /* Visível */
+        transform: translateY(0);
+        /* Posição normal */
+    }
+}
+
+/* Responsivo para tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    main {
+        padding: 30px 15px;
+        /* Padding reduzido */
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        /* Tamanho menor */
+    }
+
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        /* Colunas menores */
+        gap: 25px;
+        /* Gap menor */
+        padding: 30px 15px;
+    
+        /* Padding reduzido */
+
+    }
+
+    .profile img {
+        height: 180px;
+        
+        /* Altura menor */
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+        /* Fonte menor */
+    }
+}
+
+/* Responsivo para celulares */
+@media (max-width: 480px) {
+    main {
+        padding: 20px 10px;
+        /* Padding ainda menor */
+        /* aumenta a margem superior para dar mais espaço em telas pequenas */ 
+         margin-top: 4rem;
+
+
+    }
+
+    header h1 {
+        font-size: 2rem;
+        /* Tamanho ainda menor */
+    }
+
+    header h1::after {
+        width: 100px;
+        /* Largura menor para a linha */
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+        /* Duas colunas fixas */
+        gap: 15px;
+        /* Gap menor */
+        padding: 20px 10px;
+        /* Padding menor */
+    }
+
+    .profile img {
+        height: 140px;
+        /* Altura menor */
+        border-radius: 8px;
+        /* Bordas menos arredondadas */
+    }
+
+    .profile:hover img {
+        transform: scale(1.05);
+        /* Escala menor no hover */
+    }
+
+    .profile figure::after {
+        font-size: 2.5rem;
+        /* Ícone menor */
+    }
+
+    figcaption {
+        margin-top: 12px;
+        /* Margem menor */
+        font-size: 0.9rem;
+        /* Fonte menor */
+    }
+}
+
+/* Responsivo para desktops */
+@media (min-width: 1024px) {
+    main {
+        padding: 50px 25px;
+        /* Padding maior */
+    }
+
+    header h1 {
+        font-size: 4rem;
+        /* Tamanho maior */
+    }
+
+    .container {
+        max-width: 1200px;
+        /* Largura máxima maior */
+        gap: 50px;
+        /* Gap maior */
+    }
+
+    .profile img {
+        height: 280px;
+        /* Altura maior */
+    }
+}
